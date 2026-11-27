@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const links = [
-  { label: 'About', href: '/#about' },
-  { label: 'What we do', href: '/#services' },
-  { label: 'Our work', href: '/#projects' },
+  { label: 'Construction', to: '/construction' },
+  { label: 'Sports Club & Cycling', to: '/sports-club-cycling' },
+  { label: 'Photography', to: '/photography' },
+  { label: 'Our story', to: '/about' },
 ];
 
 export default function Header() {
@@ -23,7 +24,7 @@ export default function Header() {
               <path d="M26 5h5v24h-5z" fill="currentColor" />
             </svg>
           </span>
-          <span className="brand-word">KATRM<span className="brand-period">.</span>BUILDER'S</span>
+          <span className="brand-word">KATRM<span className="brand-period">.</span>GROUPS</span>
         </Link>
 
         <button
@@ -38,11 +39,20 @@ export default function Header() {
         </button>
 
         <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={closeMenu}>
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) => {
+            const isCurrent = location.pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={isCurrent ? 'is-current' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             className={`nav-contact${location.pathname === '/contact' ? ' is-current' : ''}`}
             to="/contact"

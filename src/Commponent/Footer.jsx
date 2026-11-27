@@ -12,26 +12,28 @@ export default function Footer() {
                 <path d="M26 5h5v24h-5z" fill="currentColor" />
               </svg>
             </span>
-            <span className="brand-word">KATRM<span className="brand-period">.</span></span>
+            <span className="brand-word">KATRM<span className="brand-period">.</span>GROUPS</span>
           </Link>
-          <p>Thoughtful construction.<br />Enduring by design.</p>
+          <p>Construction. Sports Club &amp; Cycling. Photography.<br />Three businesses, one group.</p>
         </div>
         <div className="footer-links">
           <div>
-            <span className="footer-label">EXPLORE</span>
-            <a href="/#about">About</a>
-            <a href="/#services">What we do</a>
-            <a href="/#projects">Our work</a>
+            <span className="footer-label">KATRM GROUPS</span>
+            <Link to="/">Group home</Link>
+            <Link to="/construction">Construction</Link>
+            <Link to="/sports-club-cycling">Sports Club &amp; Cycling</Link>
+            <Link to="/photography">Photography</Link>
+            <Link to="/about">Our story</Link>
           </div>
           <div>
             <span className="footer-label">SAY HELLO</span>
-            <Link to="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+            <Link to="/contact">Contact KATRM Groups <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
         <Link className="back-top" to="/" aria-label="Back to top">↑</Link>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 KATRM. All rights reserved. Crafted by Poeage Groups.</span>
+        <span>© 2026 KATRM Groups. All rights reserved. Crafted by Poeage Groups.</span>
         <a href="#top" onClick={(event) => {
           event.preventDefault();
           window.scrollTo({ top: 0, behavior: 'smooth' });

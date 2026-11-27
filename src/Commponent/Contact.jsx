@@ -1,18 +1,27 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [searchParams] = useSearchParams();
+  const requestedBusiness = searchParams.get('business');
+  const businessLabels = {
+    construction: 'Construction',
+    sports: 'Sports Club & Cycling',
+    photography: 'Photography',
+  };
+  const initialBusiness = businessLabels[requestedBusiness] || '';
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = formData.get('name');
     const email = formData.get('email');
-    const project = formData.get('project');
+    const business = formData.get('business');
     const message = formData.get('message');
-    const subject = encodeURIComponent(`KATRM project enquiry — ${name}`);
+    const subject = encodeURIComponent(`KATRM Groups enquiry — ${business} — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nProject type: ${project}\n\n${message}`,
+      `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\n\n${message}`,
     );
 
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
@@ -23,15 +32,15 @@ export default function Contact() {
     <section className="contact-page">
       <div className="contact-intro">
         <p className="eyebrow"><span className="eyebrow-dot" /> Let&apos;s make it happen</p>
-        <h1>Tell us what<br />you&apos;re <span>building.</span></h1>
+        <h1>Let&apos;s talk<br />about <span>KATRM.</span></h1>
         <p className="contact-lead">
-          A big plan, a small update, or just a question. Tell us a little about it and we&apos;ll
-          start the conversation.
+          Get in touch about Construction, Sports Club &amp; Cycling, Photography, or a general
+          question. Tell us a little and we&apos;ll help you get started.
         </p>
         <div className="contact-aside-note"><span className="note-line" /> Good projects start with a good conversation.</div>
       </div>
       <div className="contact-form-panel">
-        <p className="contact-form-kicker">01 — YOUR PROJECT</p>
+        <p className="contact-form-kicker">01 — YOUR ENQUIRY</p>
         <h2>Let&apos;s start with the basics.</h2>
         <form className="contact-form" onSubmit={handleSubmit}>
           <label>
@@ -43,18 +52,18 @@ export default function Contact() {
             <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
           </label>
           <label>
-            What are you thinking?
-            <select name="project" defaultValue="" required>
-              <option value="" disabled>Select a project type</option>
-              <option>New build</option>
-              <option>Renovation or restoration</option>
-              <option>Commercial project</option>
-              <option>Something else</option>
+            Which part of KATRM Groups?
+            <select name="business" defaultValue={initialBusiness} required>
+              <option value="" disabled>Select a business</option>
+              <option value="Construction">Construction</option>
+              <option value="Sports Club & Cycling">Sports Club &amp; Cycling</option>
+              <option value="Photography">Photography</option>
+              <option value="general enquiry">General enquiry</option>
             </select>
           </label>
           <label>
             A little more about it
-            <textarea name="message" rows="4" placeholder="The ideas, the plans, the questions — we'd love to hear it." required />
+            <textarea name="message" rows="4" placeholder="Tell us what you have in mind — we'd love to hear it." required />
           </label>
           <button className="button button-dark contact-submit" type="submit">
             Prepare your enquiry <span aria-hidden="true">↗</span>
