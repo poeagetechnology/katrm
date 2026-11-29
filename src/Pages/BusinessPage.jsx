@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import anbuRiding from '../Asset/journey/anbu-riding.jpg';
+import bikeSnow from '../Asset/journey/bike-snow.jpg';
+import tawangStart from '../Asset/journey/tawang-start.jpg';
 
 export const businessPages = {
   construction: {
@@ -51,8 +54,8 @@ export const businessPages = {
     heading: 'Move with',
     highlight: 'purpose.',
     description: 'Sport and cycling are part of the KATRM Groups story. Discover the Sports Club & Cycling division and the journey that inspires it.',
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Cyclists riding together on an open road',
+    image: anbuRiding,
+    alt: 'Anbu leaning into a bend on his mountain bike',
     features: [
       { title: 'Sports Club', text: 'Explore the sports club side of KATRM Groups and get in touch to learn more.' },
       { title: 'Cycling', text: 'Cycling is at the heart of this division and the story of its founder.' },
@@ -62,8 +65,8 @@ export const businessPages = {
       eyebrow: 'A journey that keeps moving',
       heading: 'Anbu. 16,000 km.',
       description: 'KATRM Groups founder Anbu has travelled 16,000 km by bicycle across the world. His journey is a defining part of the group’s Sports Club & Cycling story.',
-      image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Cyclist riding on an open road',
+      image: tawangStart,
+      alt: 'Anbu with his bicycle at the Welcome to Tawang gate',
     },
   },
   photography: {
@@ -73,13 +76,13 @@ export const businessPages = {
     eyebrow: 'KATRM PHOTOGRAPHY',
     heading: 'Keep what',
     highlight: 'matters.',
-    description: 'Photography is one of the creative businesses within KATRM Groups. Get in touch to discuss the moments, people, or places you want to capture.',
-    image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Camera ready to capture a photograph',
+    description: 'KATRM Photography is personal: vlogs and travel stories from the road, and picks from our own businesses.',
+    image: bikeSnow,
+    alt: 'Anbu’s bicycle lying on snow-covered ground',
     features: [
-      { title: 'People', text: 'Bring the people behind your story into focus.' },
-      { title: 'Places', text: 'Capture the character and details of a place.' },
-      { title: 'Moments', text: 'Create a record of the moments worth remembering.' },
+      { title: 'Personal vlogs', text: 'Life on the road, shared in Anbu’s own words.' },
+      { title: 'Travel', text: 'Photographs from the places and people along the way.' },
+      { title: 'Our business picks', text: 'A selection of images from across KATRM Groups.' },
     ],
   },
 };

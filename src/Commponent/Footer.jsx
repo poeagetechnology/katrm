@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import SocialLinks from './SocialLinks';
+import { site } from '../siteConfig';
 
 export default function Footer() {
   return (
@@ -27,13 +29,21 @@ export default function Footer() {
           </div>
           <div>
             <span className="footer-label">SAY HELLO</span>
+            <a href={`tel:+${site.phoneDigits}`}>{site.phoneDisplay}</a>
+            <a href={`https://wa.me/${site.phoneDigits}`} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+            <span className="footer-address">{site.location}</span>
             <Link to="/contact">Contact KATRM Groups <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div>
+            <span className="footer-label">FOLLOW US</span>
+            <SocialLinks className="footer-follow" showLabels />
           </div>
         </div>
         <Link className="back-top" to="/" aria-label="Back to top">↑</Link>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 KATRM Groups. All rights reserved. Crafted by Poeage Groups.</span>
+        <span>© {new Date().getFullYear()} KATRM Groups. All rights reserved.</span>
+        <span className="footer-credit">Crafted by <strong>Poeage Groups</strong></span>
         <a href="#top" onClick={(event) => {
           event.preventDefault();
           window.scrollTo({ top: 0, behavior: 'smooth' });

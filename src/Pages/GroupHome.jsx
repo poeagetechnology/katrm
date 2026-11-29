@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
 import Hero from '../Commponent/Hero';
+import anbuValley from '../Asset/journey/anbu-valley.jpg';
+import bikeSnow from '../Asset/journey/bike-snow.jpg';
+import tawangStart from '../Asset/journey/tawang-start.jpg';
 
 const businesses = [
   {
@@ -14,16 +17,16 @@ const businesses = [
     number: '02',
     name: 'Sports Club & Cycling',
     description: 'Discover KATRM sport and cycling, including founder Anbu’s 16,000 km journey.',
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85',
-    alt: 'Cyclists riding together on a road',
+    image: anbuValley,
+    alt: 'Anbu with his loaded bicycle in front of a green mountain valley',
     to: '/sports-club-cycling',
   },
   {
     number: '03',
     name: 'Photography',
-    description: 'Creative photography to capture the people, places, and moments that matter.',
-    image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=85',
-    alt: 'Camera ready to capture a photograph',
+    description: 'Personal vlogs, travel stories, and picks from our own businesses.',
+    image: bikeSnow,
+    alt: 'Anbu’s bicycle lying on snow-covered ground',
     to: '/photography',
   },
 ];
@@ -102,8 +105,8 @@ export default function GroupHome() {
       <section className="founder-section">
         <div className="founder-image">
           <img
-            src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=85"
-            alt="Cyclist riding on an open road"
+            src={tawangStart}
+            alt="Founder Anbu with his bicycle at the Welcome to Tawang gate"
             loading="lazy"
           />
           <span className="founder-image-label">2018—2026 · 16,000 KM</span>
