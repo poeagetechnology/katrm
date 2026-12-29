@@ -1,0 +1,80 @@
+{
+  "pretoria_gardens": {
+    "direction": [
+      0.4958,
+      0.7901,
+      0.3605
+    ],
+    "color": [
+      0.952,
+      0.965,
+      1
+    ],
+    "irradiance": 5.26
+  },
+  "dry_orchard_meadow": {
+    "direction": [
+      0.745,
+      0.3836,
+      0.5458
+    ],
+    "color": [
+      1,
+      0.834,
+      0.702
+    ],
+    "irradiance": 6.2
+  },
+  "champagne_castle_1": {
+    "direction": [
+      0.4595,
+      0.466,
+      -0.7561
+    ],
+    "color": [
+      1,
+      0.93,
+      0.82
+    ],
+    "irradiance": 0
+  },
+  "hilly_terrain_01": {
+    "direction": [
+      0.7935,
+      0.1987,
+      0.5752
+    ],
+    "color": [
+      1,
+      0.773,
+      0.297
+    ],
+    "irradiance": 3.1
+  },
+  "umhlanga_sunrise": {
+    "direction": [
+      0.8075,
+      0.0331,
+      0.5889
+    ],
+    "color": [
+      1,
+      0.258,
+      0
+    ],
+    "irradiance": 0.95
+  },
+  "studio_small_09": {
+    "direction": [
+      0.6739,
+      0.7261,
+      0.1369
+    ],
+    "color": [
+      0.985,
+      0.981,
+      1
+    ],
+    "irradiance": 2.63
+  }
+}

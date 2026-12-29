@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BuildCraft - Premium Construction Company with Expert Services">
+    <title>BuildCraft - Premium Construction Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- FLOATING ACTION BUTTONS - Business Bench Pattern -->
+    <a href="tel:+91-8489-966-664" class="social-fab phone-fab">
+        <div class="fab-btn" style="--position:50px;--bg-color:#1376bc;">
+            <div class="fab-icon"><i class="fa fa-phone"></i></div>
+            <span class="fab-label">Call Us</span>
+        </div>
+    </a>
+
+    <a href="https://api.whatsapp.com/send?phone=918489966664" target="_blank" class="social-fab whatsapp-fab">
+        <div class="fab-btn" style="--position:115px;--bg-color:#25D366;">
+            <div class="fab-icon"><i class="fab fa-whatsapp"></i></div>
+            <span class="fab-label">WhatsApp</span>
+        </div>
+    </a>
+
+    <!-- BACK TO TOP BUTTON -->
+    <div class="back-to-top">
+        <img src="https://www.businessbenchconstruction.com/assets/homeimages/backtop.svg" alt="Back to top">
+    </div>
+
+    <!-- GET FREE ESTIMATE BUTTON (Right side) -->
+    <div class="get-estimate">
+        <a href="#contact"><button class="btn home-btn">Get Your Free Estimate</button></a>
+    </div>
+
+    <!-- HEADER & NAVIGATION - Business Bench Pattern -->
+    <header class="section-header">
+        <nav class="navbar navbar-expand-lg navbar-light navbar-section">
+            <!-- Mobile Logo -->
+            <a class="navbar-brand mbllogo" href="#home">
+                <img src="https://via.placeholder.com/50x50?text=Logo" alt="BuildCraft Logo" style="padding:10px">
+            </a>
+
+            <!-- Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Content -->
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
+                <div class="container">
+                    <div class="row d-flex align-items-center">
+                        <!-- Desktop Logo -->
+                        <div class="col-lg-2 col-md-2">
+                            <a class="nav-logo desklogo" href="#home">
+                                <img src="https://via.placeholder.com/120x50?text=BuildCraft" class="white-logo" alt="BuildCraft Logo">
+                                <img src="https://via.placeholder.com/120x50?text=BuildCraft" class="dark-logo" alt="BuildCraft Logo">
+                            </a>
+                        </div>
+
+                        <!-- Main Navigation Links -->
+                        <div class="col-lg-8 col-md-8">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0 second-nav">
+                                <li class="nav-item navbar-lists active">
+                                    <img src="https://www.businessbenchconstruction.com/assets/homeimages/navhover.svg" class="navbar-act" alt="">
+                                    <a class="nav-link" href="#home">Home</a>
+                                </li>
+                                <li class="nav-item navbar-lists">
+                                    <img src="https://www.businessbenchconstruction.com/assets/homeimages/navhover.svg" class="navbar-act" alt="">
+                                    <a class="nav-link" href="#about">About</a>
+                                </li>
+                                <li class="nav-item dropdown navbar-lists">
+                                    <img src="https://www.businessbenchconstruction.com/assets/homeimages/navhover.svg" class="navbar-act" alt="">
+                                    <a class="nav-link dropdown-toggle" href="#services" data-bs-toggle="dropdown">Services</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#design">Design & Drawings</a></li>
+                                        <li><a class="dropdown-item" href="#construction">Construction</a></li>
+                                        <li><a class="dropdown-item" href="#interior">Interior Design</a></li>
+                                        <li><a class="dropdown-item" href="#supervision">Supervision</a></li>
+                                        <li><a class="dropdown-item" href="#quality">Quality Control</a></li>
+                                        <li><a class="dropdown-item" href="#quantity">Quantity Surveying</a></li>
+                                        <li><a class="dropdown-item" href="#inspection">Third-party Inspection</a></li>
+                                        <li><a class="dropdown-item" href="#renovation">Renovation</a></li>
+                                        <li><a class="dropdown-item" href="#project">Project Management</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item navbar-lists">
+                                    <img src="https://www.businessbenchconstruction.com/assets/homeimages/navhover.svg" class="navbar-act" alt="">
+                                    <a class="nav-link" href="#projects">Projects</a>
+                                </li>
+                                <li class="nav-item navbar-lists">
+                                    <img src="https://www.businessbenchconstruction.com/assets/homeimages/navhover.svg" class="navbar-act" alt="">
+                                    <a class="nav-link" href="#contact">Contact Us</a>
+                                </li>
+                                <li class="nav-item navbar-lists">
+                                    <a href="#contact" class="btn home-btn ho2">GET a QUOTE</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Desktop Login -->
+                        <div class="col-lg-2 col-md-2 text-center hide-mobile">
+                            <a href="#login" class="btn login-nav btn-login">LOG IN</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <button class="btn login-nav mobile-login btn-login">LOG IN</button>
+    </header>
+
+    <!-- BANNER SECTION - Business Bench Pattern (4 slides) -->
+    <section class="video_banner position-relative" id="home">
+        <!-- Decorative SVG Elements -->
+        <div class="graph line1"></div>
+        <div class="graph line2"></div>
+        <div class="degree"><svg viewBox="0 0 100 100"><path d="M 0 100 L 100 100 L 100 0" stroke="#667eea" stroke-width="2" fill="none"/></svg></div>
+        <div class="graph line3"></div>
+        <div class="home-overlay"></div>
+
+        <!-- Banner Carousel -->
+        <div class="home-banners-section">
+            <div class="home-banners bg1">
+                <div class="slider_effect one"></div>
+                <div class="container banners">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5 class="home1">We Build Your</h5>
+                            <h5 class="home2">Dreams into Reality.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-banners bg2">
+                <div class="slider_effect two"></div>
+                <div class="container banners">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5 class="home1">Quality</h5>
+                            <h5 class="home2">Construction Services.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-banners bg3">
+                <div class="slider_effect three"></div>
+                <div class="container banners">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5 class="home1">Expert</h5>
+                            <h5 class="home2">Project Management.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-banners bg4">
+                <div class="slider_effect four"></div>
+                <div class="container banners">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5 class="home1">Professional</h5>
+                            <h5 class="home2">Interior Design.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="scroll-down">
+            <svg class="downing2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ABOUT/ARCHITECTURE SECTION - Business Bench Pattern -->
+    <section class="architecture position-relative" id="about">
+        <div class="container arch1">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 d-flex align-items-center">
+                    <div class="arch-down">
+                        <svg viewBox="0 0 2 100" preserveAspectRatio="none"><line x1="1" y1="0" x2="1" y2="100" stroke="#667eea" stroke-width="2"/></svg>
+                    </div>
+                    <div class="vertorup">
+                        <svg class="arrow-about" viewBox="0 0 50 50"><path d="M10 25 L40 25 M30 15 L40 25 L30 35" stroke="#667eea" stroke-width="2" fill="none"/></svg>
+                        <svg viewBox="0 0 2 60" preserveAspectRatio="none"><line x1="1" y1="0" x2="1" y2="60" stroke="#667eea" stroke-width="2"/></svg>
+                    </div>
+                    <div class="time">5'-6"</div>
+                    <div class="arch-para" data-aos="zoom-in" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+                        <h1 class="heading-arch">Looking for a Trusted Construction Company?</h1>
+                        <p class="para-arch">We deliver premium residential and commercial construction, architectural planning, interior design, and project management services. From concept to completion, we build quality spaces with innovative designs and expert craftsmanship.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 d-flex justify-content-center">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=600&fit=crop" class="img-fluid" alt="Project">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROJECT SECTION -->
+    <section class="bussiness" id="projects">
+        <div class="bus">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&h=600&fit=crop" class="bus-img" alt="Featured Project">
+            <div class="bus-background"></div>
+            <div class="bus-new"><h1 class="bus-new1">NEW</h1></div>
+            <div class="bus-content">
+                <h1 class="bus-new2">Premium Residential Complex</h1>
+                <h1 class="bus-new3">New from BuildCraft</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES/SPECIALIZATIONS SECTION - Business Bench Pattern (9 Services) -->
+    <section class="specification" id="services">
+        <div class="container section-specification-one">
+            <div class="row specification-car">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <h1 class="spec-dash1">Our Specializations</h1>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-8 spec-dash2">
+                    <svg class="dashed-line" viewBox="0 0 500 20" preserveAspectRatio="none">
+                        <line x1="0" y1="10" x2="500" y2="10" stroke="#ccc" stroke-width="2" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="row text-center position-relative">
+                <div class="arrow_box">
+                    <div class="spec-line3">
+                        <svg viewBox="0 0 50 100"><path d="M25 0 L25 50 M20 45 L25 50 L30 45" stroke="#667eea" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    <div class="empty_box"></div>
+                    <div class="spec-line2">
+                        <svg viewBox="0 0 50 100"><path d="M25 50 L25 100 M20 55 L25 50 L30 55" stroke="#667eea" stroke-width="2" fill="none"/></svg>
+                    </div>
+                </div>
+
+                <!-- SERVICE CARDS CAROUSEL (9 Services) -->
+                <div class="specilation_scroll_slick">
+                    <!-- Service 1 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#design">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Design" class="spec_image" alt="Design">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Design+Hover" class="spec_image" alt="Design Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Design & Drawings</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#construction">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Construction" class="spec_image" alt="Construction">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Construction+Hover" class="spec_image" alt="Construction Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Construction</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#interior">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Interior" class="spec_image" alt="Interior">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Interior+Hover" class="spec_image" alt="Interior Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Interior Design</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#supervision">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Supervision" class="spec_image" alt="Supervision">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Supervision+Hover" class="spec_image" alt="Supervision Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Supervision</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#quality">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Quality" class="spec_image" alt="Quality">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Quality+Hover" class="spec_image" alt="Quality Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Quality Control</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#quantity">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Surveying" class="spec_image" alt="Surveying">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Surveying+Hover" class="spec_image" alt="Surveying Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Quantity Surveying</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 7 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#inspection">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Inspection" class="spec_image" alt="Inspection">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Inspection+Hover" class="spec_image" alt="Inspection Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Third-party Inspection</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 8 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#renovation">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Renovation" class="spec_image" alt="Renovation">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Renovation+Hover" class="spec_image" alt="Renovation Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Renovation</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 9 -->
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <div class="common">
+                            <a href="#project">
+                                <div class="service-item" data-aos="zoom-in" data-aos-easing="ease-out" data-aos-duration="2000">
+                                    <div class="no-bg">
+                                        <img src="https://via.placeholder.com/200x200?text=Management" class="spec_image" alt="Management">
+                                        <div class="fill-bg">
+                                            <img src="https://via.placeholder.com/200x200?text=Management+Hover" class="spec_image" alt="Management Hover">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="services-one py-3">Project Management</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top: 40px;">
+                <div class="col-lg-8 col-md-8 col-sm-8 spec-dash2">
+                    <svg class="dashed-line" viewBox="0 0 500 20" preserveAspectRatio="none">
+                        <line x1="0" y1="10" x2="500" y2="10" stroke="#ccc" stroke-width="2" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <h1 class="spec-dash4">Stages from BuildCraft</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">We'd love to hear from you. Send us a message!</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Contact Info Cards -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+91-8489-966-664">+91-8489-966-664</a></p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:info@buildcraft.com">info@buildcraft.com</a></p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Visit Us</h3>
+                        <p>123 Construction Ave, City, Country</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="row" style="margin-top: 40px;">
+                <div class="col-lg-8 offset-lg-2">
+                    <form class="contact-form" id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn home-btn">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>BuildCraft</h5>
+                    <p>Premium construction and architectural services delivering excellence in every project.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="#design">Design & Planning</a></li>
+                        <li><a href="#construction">Construction</a></li>
+                        <li><a href="#interior">Interior Design</a></li>
+                        <li><a href="#project">Project Management</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Follow Us</h5>
+                    <ul class="social-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BuildCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

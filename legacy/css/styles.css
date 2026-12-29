@@ -1,0 +1,1010 @@
+﻿/* ============================================
+   BUSINESS BENCH CONSTRUCTION - DESIGN PATTERN
+   ============================================ */
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-green: #73af27;
+    --phone-blue: #1376bc;
+    --whatsapp-green: #25D366;
+    --text-dark: #1a1a1a;
+    --text-light: #666;
+    --border-light: #eee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   FLOATING ACTION BUTTONS - BUSINESS BENCH PATTERN
+   ============================================ */
+
+.social-fab {
+    position: fixed;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    text-decoration: none;
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+.social-fab .fab-btn {
+    --position: 50px;
+    --bg-color: #1376bc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.social-fab:hover .fab-btn {
+    width: 120px;
+    border-radius: 25px;
+    padding: 0 15px;
+}
+
+.fab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.fab-label {
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+    display: none;
+    margin-left: 10px;
+}
+
+.social-fab:hover .fab-label {
+    display: block;
+}
+
+.phone-fab {
+    top: 50px;
+}
+
+.whatsapp-fab {
+    top: 115px;
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+   ============================================ */
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 50px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(102, 126, 234, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 998;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.back-to-top img {
+    width: 30px;
+    height: 30px;
+}
+
+/* ============================================
+   GET ESTIMATE BUTTON (Right side)
+   ============================================ */
+
+.get-estimate {
+    position: fixed;
+    right: 20px;
+    top: 200px;
+    z-index: 998;
+}
+
+.home-btn {
+    background-color: var(--accent-green);
+    color: white !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: btnPulse 2s ease-in-out infinite;
+}
+
+.home-btn:hover {
+    background-color: #6ba620;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(115, 175, 39, 0.3);
+}
+
+@keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   HEADER & NAVBAR - BUSINESS BENCH PATTERN
+   ============================================ */
+
+.section-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-section {
+    padding: 10px 0 !important;
+    background-color: white !important;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color) !important;
+}
+
+.mbllogo img {
+    max-height: 40px;
+}
+
+.desklogo {
+    display: flex;
+    align-items: center;
+}
+
+.desklogo img {
+    max-height: 50px;
+    margin-right: 10px;
+}
+
+.white-logo, .dark-logo {
+    max-height: 50px;
+    transition: opacity 0.3s ease;
+}
+
+.dark-logo {
+    opacity: 0;
+    display: none;
+}
+
+/* ============================================
+   NAVIGATION LINKS WITH INDICATOR
+   ============================================ */
+
+.second-nav {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.navbar-lists {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-act {
+    position: absolute;
+    left: 0;
+    bottom: -15px;
+    width: 100%;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.navbar-lists:hover .navbar-act {
+    opacity: 1;
+}
+
+.navbar-lists .nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    padding: 10px 15px !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-lists .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.navbar-lists.active .nav-link {
+    color: var(--primary-color) !important;
+}
+
+.ho2 {
+    background-color: var(--accent-green) !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    border-radius: 0 !important;
+    animation: btnPulse 2s ease-in-out infinite;
+}
+
+.btn-login {
+    background-color: white;
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: 8px 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--text-dark);
+    color: white;
+}
+
+.hide-mobile {
+    display: block;
+}
+
+.mobile-login {
+    display: none;
+    width: 100%;
+    padding: 10px !important;
+    margin-top: 10px;
+}
+
+/* ============================================
+   DROPDOWN MENU
+   ============================================ */
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+}
+
+.dropdown-item {
+    padding: 10px 20px !important;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--accent-green);
+    color: white;
+}
+
+/* ============================================
+   BANNER SECTION - Business Bench Pattern
+   ============================================ */
+
+.video_banner {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.graph {
+    position: absolute;
+    opacity: 0.1;
+}
+
+.line1 {
+    top: 10%;
+    left: 5%;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), transparent);
+}
+
+.line2 {
+    top: 50%;
+    right: 5%;
+    width: 150px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color));
+}
+
+.line3 {
+    bottom: 10%;
+    left: 10%;
+    width: 100px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.degree {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 60px;
+    height: 60px;
+    opacity: 0.15;
+}
+
+.degree svg {
+    width: 100%;
+    height: 100%;
+}
+
+.home-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.home-banners-section {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.home-banners {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.home-banners.active {
+    opacity: 1;
+}
+
+.bg1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg2 {
+    background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+}
+
+.bg3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.slider_effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: scaleEffect 3s ease-in-out infinite;
+}
+
+@keyframes scaleEffect {
+    0% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(1.1); opacity: 0.5; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+.banners {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+.home1, .home2 {
+    color: white;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.home2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .home1, .home2 {
+        font-size: 32px;
+    }
+}
+
+/* ============================================
+   SCROLL DOWN INDICATOR
+   ============================================ */
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    animation: bounce 2s infinite;
+}
+
+.downing2 {
+    width: 30px;
+    height: 30px;
+    color: white;
+    stroke: white;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ============================================
+   ABOUT/ARCHITECTURE SECTION
+   ============================================ */
+
+.architecture {
+    padding: 60px 0;
+    background-color: #f9f9f9;
+}
+
+.arch1 {
+    max-width: 1200px;
+}
+
+.arch-down, .vertorup {
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.arch-down svg, .vertorup svg {
+    width: 20px;
+    height: 100%;
+    stroke: var(--primary-color);
+}
+
+.time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    white-space: nowrap;
+    margin: 0 15px;
+}
+
+.heading-arch {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.para-arch {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* ============================================
+   FEATURED PROJECT SECTION
+   ============================================ */
+
+.bussiness {
+    padding: 60px 20px;
+    background-color: white;
+}
+
+.bus {
+    position: relative;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.bus-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bus-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.bus-new {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--accent-green);
+    padding: 10px 20px;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.bus-new1 {
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+}
+
+.bus-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 2;
+}
+
+.bus-new2, .bus-new3 {
+    color: white;
+    margin: 0;
+    font-weight: 700;
+}
+
+.bus-new2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.bus-new3 {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ============================================
+   SERVICES/SPECIALIZATIONS - BUSINESS BENCH PATTERN
+   ============================================ */
+
+.specification {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.section-specification-one {
+    max-width: 1400px;
+}
+
+.spec-dash1, .spec-dash4 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.dashed-line {
+    width: 100%;
+    height: 20px;
+    stroke-dasharray: 5, 5;
+}
+
+.arrow_box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+    min-height: 150px;
+}
+
+.spec-line2, .spec-line3 {
+    width: 60px;
+    height: 60px;
+}
+
+.spec-line2 svg, .spec-line3 svg {
+    width: 100%;
+    height: 100%;
+}
+
+.empty_box {
+    flex-grow: 1;
+    width: 2px;
+    background-color: rgba(102, 126, 234, 0.2);
+}
+
+.specilation_scroll_slick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+    overflow-x: auto;
+}
+
+@media (max-width: 1200px) {
+    .specilation_scroll_slick {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .specilation_scroll_slick {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.common {
+    text-align: center;
+}
+
+.common a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-bg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.spec_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease;
+}
+
+.fill-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-item:hover .spec_image:first-child {
+    opacity: 0;
+}
+
+.service-item:hover .fill-bg {
+    opacity: 1;
+}
+
+.services-one {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-top: 15px;
+    transition: color 0.3s ease;
+}
+
+.common:hover .services-one {
+    color: var(--primary-color);
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+
+.contact-section {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-top: 10px;
+}
+
+.contact-card {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.contact-icon {
+    font-size: 36px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.contact-card a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-card a:hover {
+    color: var(--secondary-color);
+}
+
+.contact-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-control {
+    padding: 12px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer-section {
+    background-color: var(--text-dark);
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-section h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: white;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--accent-green);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 30px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .mobile-login {
+        display: block !important;
+    }
+
+    .second-nav {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .navbar-lists {
+        border-bottom: 1px solid var(--border-light);
+        padding: 10px 0;
+    }
+
+    .get-estimate {
+        display: none;
+    }
+
+    .phone-fab {
+        top: 20px;
+    }
+
+    .whatsapp-fab {
+        top: 80px;
+    }
+
+    .heading-arch {
+        font-size: 24px;
+    }
+
+    .home1, .home2 {
+        font-size: 28px;
+    }
+
+    .spec-dash1, .spec-dash4 {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .specilation_scroll_slick {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .home1, .home2 {
+        font-size: 20px;
+    }
+
+    .bus-new2 {
+        font-size: 24px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .specilation_scroll_slick {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   ANIMATIONS - Business Bench Pattern
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.aos-animate {
+    animation-duration: 1s;
+}
