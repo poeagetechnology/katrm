@@ -1,8 +1,8 @@
 /**
  * The site's one soundscape: a single AudioContext with three buses (ambience, movement,
  * one-shot effects) into one master, so muting silences everything. Real recordings;
- * credits in public/assets/CREDITS.md. Must be started from a click or key press.
- * Nothing is downloaded until then.
+ * credits in public/assets/CREDITS.md. Browsers keep it silent until the
+ * first click or key press.
  */
 const FILES = '/assets/audio';
 const BIRDS = 6;
