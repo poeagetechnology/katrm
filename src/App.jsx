@@ -54,7 +54,8 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
+      {/* The home page is the tree alone: a footer would cover it at the end of the scroll. */}
+      {theme !== 'home-app' && <Footer />}
       <PageTransition />
     </div>
   );

@@ -14,11 +14,9 @@
 
 /* ---------- Home: the banyan ---------- */
 .tree-intro { position: absolute; z-index: 1; left: var(--gutter); top: 50%; width: min(560px, 42vw); transform: translateY(-50%); transition: opacity .7s, transform .9s var(--ease), visibility .7s; }
-.tree-intro::before { content: ''; position: absolute; z-index: -1; inset: -80px -120px -80px -90px; background: radial-gradient(closest-side, rgba(250, 249, 245, .96) 55%, rgba(250, 249, 245, 0)); }
-.tree-intro h1 { font-size: clamp(64px, 9.6vw, 156px); line-height: .88; }
-.tree-intro h1 em { display: block; }
+.tree-intro { text-shadow: 0 0 6px #fff, 0 0 14px #fff, 0 0 28px #fff; }
 .tree-intro.is-gone { opacity: 0; visibility: hidden; transform: translateY(-70%); }
-.tree-line { margin-top: 26px; font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; max-width: 32ch; }
+.tree-line { margin-top: 14px; font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; max-width: 32ch; }
 .tree-tagline { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: 25px; color: var(--forest); }
 
 .tree-year { position: absolute; left: var(--gutter); bottom: calc(26px + env(safe-area-inset-bottom)); min-width: 176px; padding: 12px 18px 11px; background: rgba(250, 249, 245, .86); backdrop-filter: blur(10px); }
@@ -56,6 +54,20 @@
 .branch-dot { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
 .branch-dot i { position: absolute; left: -15px; top: -15px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1.5px solid var(--forest); font-style: normal; font-size: 10px; font-weight: 800; color: var(--forest); }
 
+/* The 360° view at the end of the scroll: the tree is left clear and can be turned. */
+.orbit-hint { position: absolute; left: 50%; top: calc(var(--header) + 8px); transform: translateX(-50%); padding: 7px 16px; background: rgba(255, 255, 255, .86); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--forest); pointer-events: none; }
+.tree-stage.is-live[data-step='11'] .stage-canvas { touch-action: pan-y; cursor: grab; }
+.tree-stage.is-live[data-step='11'] .stage-canvas:active { cursor: grabbing; }
+@media (min-width: 760px) {
+  .tree-stage.is-live[data-step='11'] .branches { top: auto; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+  .tree-stage.is-live[data-step='11'] .branch { position: static; width: auto; height: auto; }
+  .tree-stage.is-live[data-step='11'] .branch::before, .tree-stage.is-live[data-step='11'] .branch::after, .tree-stage.is-live[data-step='11'] .branch small { display: none; }
+  .tree-stage.is-live[data-step='11'] .branch .branch-card { position: relative; left: auto; right: auto; top: 0; }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  .tree-stage.is-live[data-step='11'] .branches { bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
+
 /* Without 3D: a picture, the words, and plain links. */
 .tree-stage.is-still .stage-pin { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--header) + 24px) var(--gutter) 40px; }
 .tree-stage.is-still .tree-intro { position: relative; left: 0; top: 0; width: auto; max-width: 620px; transform: none; opacity: 1; visibility: visible; margin-bottom: auto; }
@@ -67,14 +79,14 @@
 @media (max-width: 759px) {
   .tree-intro { top: calc(var(--header) + 18px); width: auto; right: var(--gutter); transform: none; }
   .tree-intro.is-gone { transform: translateY(-20px); }
-  .tree-intro h1 { font-size: clamp(56px, 17vw, 84px); }
-  .tree-line { margin-top: 14px; max-width: 28ch; }
+  .tree-line { margin-top: 10px; max-width: 28ch; }
   .tree-tagline { font-size: 20px; }
   .tree-year { left: 12px; top: calc(var(--header) + 10px); bottom: auto; min-width: 150px; padding: 8px 14px; }
   .tree-intro:not(.is-gone) ~ .tree-year { opacity: 0; }
   .tree-year strong { font-size: 22px; }
   .tree-controls { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); justify-content: space-between; gap: 8px; padding: 4px 14px; }
   .scroll-hint { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .orbit-hint { left: auto; right: 12px; top: calc(var(--header) + 10px); transform: none; letter-spacing: .08em; }
 
   /* Numbered dots sit on the tree; the names are a list below it. */
   .branches { top: auto; left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); display: grid; gap: 6px; pointer-events: none; }
@@ -139,7 +151,6 @@
   /* Nothing to show in the step bar until the story starts. */
   .stage-lead:not(.is-compact) ~ .stage-steps { visibility: hidden; }
   .build-stage .scroll-hint, .ride-stage .scroll-hint { bottom: 30px; }
-  .tree-intro::before { inset: -80px -120px -30px -90px; }
   .stage-lead::before { inset: -110px -170px -30px -140px; }
 }
 

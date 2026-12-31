@@ -17,7 +17,7 @@ const branches = [
 ];
 const YEARS = 8;
 /** Keeps the markers on their branches, inside the screen and clear of each other. */
-function placeMarkers(links, dots, points, size) {
+function placeMarkers(links, dots, points, size, circling) {
   const phone = size.width < 760;
   dots.forEach((dot, i) => {
     if (!dot) return;
@@ -30,7 +30,8 @@ function placeMarkers(links, dots, points, size) {
     .map((point, i) => ({ ...point, element: links[i] }))
     .filter(({ element }) => element)
     .sort((a, b) => a.y - b.y);
-  if (phone) {
+  // In the 360° view the names are docked under the tree (see stage.css).
+  if (phone || circling) {
     placed.forEach(({ element }) => element.removeAttribute('style'));
     return;
   }
@@ -72,23 +73,24 @@ export default function GroupHome() {
       poster="/stills/tree.webp"
       remember="home"
       sceneOptions={{
-        onAnchors: (points, size) => {
+        onAnchors: (points, size, circling) => {
           if (!readyRef.current) {
             readyRef.current = true;
             setReady(true);
           }
-          placeMarkers(links.current, dots.current, points, size);
+          placeMarkers(links.current, dots.current, points, size, circling);
         },
       }}
     >
       {({ step, still, goTo, world }) => {
         const year = Math.min(Math.max(0, step - 1), YEARS);
         const exploring = step > YEARS + 1;
+        const circling = step >= STOPS.length;
         return (
           <>
             <div className={`tree-intro${step > 0 ? ' is-gone' : ''}`}>
               <p className="eyebrow">Erode, Tamil Nadu</p>
-              <h1 id="landing-title">Rooted in <em>Purpose.</em></h1>
+              <h1 id="landing-title" className="story-visually-hidden">Rooted in Purpose.</h1>
               <p className="tree-line">One vision. Three branches. A growing legacy.</p>
               <p className="tree-tagline">Trust the process.</p>
             </div>
@@ -130,6 +132,8 @@ export default function GroupHome() {
                   <span>{year === 0 ? 'Planting' : <>Year <strong>{String(year).padStart(2, '0')}</strong> / {String(YEARS).padStart(2, '0')}</>}</span>
                   <i aria-hidden="true" />
                 </div>
+
+                {circling && <p className="orbit-hint">360° view · drag to turn</p>}
 
                 <p className={`scroll-hint${step > 0 ? ' is-gone' : ''}`}>Scroll to grow</p>
 

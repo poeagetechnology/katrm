@@ -3,7 +3,7 @@ import { canvasTexture, clamp01, lerp, patchVertex, seeded, smooth, span } from 
 import { model, surface, texture } from './assets';
 import { grass, meadowGround, sprigTexture, sunlight } from './nature';
 import { surroundings } from './surroundings';
-import { markerShown } from './treeTimeline';
+import { ORBIT, markerShown } from './treeTimeline';
 import { createMacro, dropMaterial, SUBJECT } from './macro';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -711,18 +711,40 @@ export default async function createTreeScene({ quality, calm, renderer, onAncho
   let shadowAge = -1;
   let frame = 0;
 
+  // 360° view: how far the visitor has turned the camera, and the drag that turns it.
+  let spin = 0;
+  let circling = false;
+  let drag = null;
+  const canvas = renderer.domElement;
+  const onDown = (event) => {
+    if (!circling) return;
+    drag = event.clientX;
+    canvas.setPointerCapture?.(event.pointerId);
+  };
+  const onMove = (event) => {
+    if (drag === null) return;
+    spin -= ((event.clientX - drag) / view.width) * TAU;
+    drag = event.clientX;
+  };
+  const onUp = () => { drag = null; };
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+
   // The outline of the grown tree, in the world.
   const outline = twigs.filter((_, i) => i % 3 === 0).map((twig) => twig.point.clone().add(V(0, 0.5, 0)).applyAxisAngle(V(0, 1, 0), home));
   outline.push(V(0, -0.1, 0));
   const probe = new THREE.PerspectiveCamera();
   const projected = new THREE.Vector3();
-  /** How far back the last view must be, and how far to shift it, so the whole tree shows. */
+  /** How far back the last view must be, and how far to shift it, so the whole tree shows from every side. */
   function frameTree() {
     const { width, height: h } = view;
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 76;
     const phone = width < 760;
     const top = 1 - 2 * (header / h + 0.06);
-    const bottom = -1 + 2 * (phone ? Math.min(0.3, 230 / h) : 0.11);
+    // Room under the tree for the business links of the 360° view.
+    const bottom = -1 + 2 * (phone ? Math.min(0.3, 230 / h) : Math.min(0.24, (width < 1200 ? 150 : 90) / h));
     const side = phone ? 1.12 : 0.9;
     probe.fov = camera.fov;
     probe.aspect = width / h;
@@ -731,16 +753,19 @@ export default async function createTreeScene({ quality, calm, renderer, onAncho
     let far = 60;
     let box;
     const measure = (reach) => {
-      probe.position.set(Math.sin(home) * reach, 2.7, Math.cos(home) * reach);
-      probe.lookAt(0, 3, 0);
-      probe.updateMatrixWorld();
       box = { x: 0, low: Infinity, high: -Infinity };
-      outline.forEach((point) => {
-        projected.copy(point).project(probe);
-        box.x = Math.max(box.x, Math.abs(projected.x));
-        box.low = Math.min(box.low, projected.y);
-        box.high = Math.max(box.high, projected.y);
-      });
+      for (let turn = 0; turn < 8; turn += 1) {
+        const angle = home + (turn / 8) * TAU;
+        probe.position.set(Math.sin(angle) * reach, 2.7, Math.cos(angle) * reach);
+        probe.lookAt(0, 3, 0);
+        probe.updateMatrixWorld();
+        outline.forEach((point) => {
+          projected.copy(point).project(probe);
+          box.x = Math.max(box.x, Math.abs(projected.x));
+          box.low = Math.min(box.low, projected.y);
+          box.high = Math.max(box.high, projected.y);
+        });
+      }
       return box.x <= side && box.high - box.low <= top - bottom;
     };
     for (let i = 0; i < 18; i += 1) {
@@ -760,6 +785,10 @@ export default async function createTreeScene({ quality, calm, renderer, onAncho
       macro.render(target, scene, camera, blur);
     },
     dispose() {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
       macro.dispose();
       around.dispose();
     },
@@ -820,7 +849,16 @@ export default async function createTreeScene({ quality, calm, renderer, onAncho
 
       // The camera circles the tree once; the land stays where it is.
       const orbit = calm ? 0 : (smooth(clamp01((p - 0.3) / 0.68)) - 1) * 0.75;
-      const azimuth = home + orbit;
+      circling = p >= ORBIT;
+      if (circling) {
+        // Turns slowly by itself until the visitor takes hold of it.
+        if (drag === null && !calm) spin += dt * 0.12;
+      } else {
+        // Scrolling back up: return to the front by the shorter way round.
+        drag = null;
+        spin = Math.atan2(Math.sin(spin), Math.cos(spin)) * Math.exp(-dt * 4);
+      }
+      const azimuth = home + orbit + spin;
       const settle = span(p, 0.5, 0.78);
       const reach = lerp(path(DISTANCE, Math.max(0.24, p)) * lerp(1, 1.42, portrait), final.reach, settle);
       eye.set(Math.sin(azimuth) * reach, lerp(path(EYE, Math.max(0.24, p)), 2.7, settle), Math.cos(azimuth) * reach);
@@ -879,7 +917,7 @@ export default async function createTreeScene({ quality, calm, renderer, onAncho
         report[i].shown = point.z < 1 ? markerShown(p, i) * clamp01((age - anchor.birth) / 0.04) : 0;
         report[i].behind = behind;
       });
-      onAnchors?.(report, size);
+      onAnchors?.(report, size, circling);
     },
   };
 }

@@ -3,7 +3,7 @@ import { CLEARED, CROSSING, FINISH, ROAD_LENGTH, REAR_WHEEL, isCoasting, roadSha
 import { EXPLORE, STOPS, markerShown } from './treeTimeline';
 
 test('all three business markers are fully visible where Explore and Replay stop', () => {
-  expect(STOPS.at(-1)).toBe(EXPLORE);
+  expect(STOPS).toContain(EXPLORE);
   [0, 1, 2].forEach((i) => expect(markerShown(EXPLORE, i)).toBeCloseTo(1));
 });
 
